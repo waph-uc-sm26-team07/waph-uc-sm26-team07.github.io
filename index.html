@@ -1,9 +1,190 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WAPH Team Project Homepage</title>
 
     <style>
-        /* Style Here */
+        :root {
+            --navy: #102a43;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --ink: #243b53;
+            --muted: #627d98;
+            --surface: #ffffff;
+            --background: #f4f7fb;
+            --border: #d9e2ec;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--background);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 5rem 1.5rem 4rem;
+            color: white;
+            text-align: center;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(96, 165, 250, 0.35), transparent 30%),
+                linear-gradient(135deg, #0b1f33, #164e8c);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2.25rem, 6vw, 4rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+        }
+
+        header p {
+            margin: 0.75rem 0 0;
+            color: #bfdbfe;
+            font-size: 1.1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        main {
+            width: min(100% - 2rem, 960px);
+            margin: -2rem auto 4rem;
+        }
+
+        .intro {
+            padding: 2rem;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            box-shadow: 0 18px 45px rgba(16, 42, 67, 0.09);
+        }
+
+        .intro h2 {
+            margin: 0 0 0.35rem;
+            color: var(--navy);
+            font-size: 1.5rem;
+        }
+
+        .intro p {
+            margin: 0 0 1.25rem;
+            color: var(--muted);
+        }
+
+        .button,
+        .member a {
+            display: inline-block;
+            color: var(--blue-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .button {
+            padding: 0.7rem 1.15rem;
+            color: white;
+            background: var(--blue);
+            border-radius: 0.6rem;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+            transition: transform 160ms ease, background 160ms ease;
+        }
+
+        .button:hover {
+            background: var(--blue-dark);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            margin: 3.5rem 0 1.5rem;
+            color: var(--navy);
+            text-align: center;
+            font-size: 1.75rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .member {
+            padding: 2rem;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(16, 42, 67, 0.07);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .member:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(16, 42, 67, 0.12);
+        }
+
+        .member img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 4px solid #dbeafe;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(16, 42, 67, 0.14);
+        }
+
+        .member h3 {
+            margin: 1rem 0 0.35rem;
+            color: var(--navy);
+            font-size: 1.35rem;
+        }
+
+        .member a:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 4px;
+        }
+
+        footer {
+            padding: 2rem 1rem;
+            color: #9fb3c8;
+            text-align: center;
+            background: var(--navy);
+        }
+
+        footer p {
+            margin: 0.15rem;
+        }
+
+        @media (max-width: 620px) {
+            header {
+                padding-top: 4rem;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .intro,
+            .member {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .button,
+            .member {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
@@ -14,15 +195,26 @@
     <p>Team Homepage</p>
 </header>
 
-<div class="container">
+<main>
+    <section class="intro" aria-labelledby="welcome-heading">
+        <h2 id="welcome-heading">Welcome to our team's homepage</h2>
+        <p>Meet the team and see what we've been building.</p>
+        <a class="button" href="https://youtu.be/kntHrA8jCBo" target="_blank" rel="noopener noreferrer">
+            Watch Project Demo
+        </a>
+    </section>
+
+    <h2 class="section-title">Meet the Team</h2>
+
+    <section class="container" aria-label="Team members">
 
     <!-- Team Member 1 -->
     <div class="member">
         <img src="assets/headshot.jpg" alt="Joey T Headshot">
 
-        <h2>Joey Tonnis</h2>
+        <h3>Joey Tonnis</h3>
 
-        <a href="https://tonnisje.github.io/" target="_blank">
+        <a href="https://tonnisje.github.io/" target="_blank" rel="noopener noreferrer">
             Personal Homepage
         </a>
     </div>
@@ -31,14 +223,15 @@
     <div class="member">
         <img src="assets/headshot_balfouir.jpg" alt="Ian Balfour Headshot">
 
-        <h2>Ian Balfour</h2>
+        <h3>Ian Balfour</h3>
 
-        <a href="https://balfouir.github.io" target="_blank">
+        <a href="https://balfouir.github.io" target="_blank" rel="noopener noreferrer">
             Personal Homepage
         </a>
     </div>
 
-</div>
+    </section>
+</main>
 
 <footer>
     <p>Web Application Programming and Hacking (WAPH)</p>
